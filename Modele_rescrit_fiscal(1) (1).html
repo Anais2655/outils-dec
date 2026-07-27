@@ -1,0 +1,519 @@
+<meta charset="utf-8">
+<title>Demande de rescrit fiscal — L. 80 B LPF</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --encre:#14212B;
+  --encre-doux:#4A5A64;
+  --papier:#E8E9E4;
+  --feuille:#FFFFFF;
+  --vert:#2C5545;
+  --vert-clair:#E4EBE7;
+  --ocre:#9C6B22;
+  --trait:#C7CAC1;
+  --trait-fin:#DFE1DA;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--papier);
+  color:var(--encre);
+  font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- Barre de tête ---------- */
+.bandeau{
+  position:sticky;top:0;z-index:20;
+  background:var(--encre);color:#fff;
+  padding:14px 24px;
+  display:flex;align-items:center;gap:20px;flex-wrap:wrap;
+  border-bottom:3px solid var(--vert);
+}
+.bandeau h1{
+  font-size:15px;font-weight:600;margin:0;letter-spacing:.02em;
+}
+.bandeau .ref{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;
+  color:#9FB3A9;letter-spacing:.06em;text-transform:uppercase;
+}
+.bandeau .actions{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.jauge{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;color:#9FB3A9;
+  margin-right:6px;white-space:nowrap;
+}
+button{
+  font-family:inherit;font-size:13px;font-weight:500;
+  border:1px solid transparent;border-radius:2px;
+  padding:9px 16px;cursor:pointer;
+  transition:background .15s,border-color .15s;
+}
+.btn-mot{background:var(--vert);color:#fff}
+.btn-mot:hover{background:#3B6E5A}
+.btn-pdf{background:transparent;color:#fff;border-color:#4C5D67}
+.btn-pdf:hover{border-color:#fff}
+button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* ---------- Plan de travail ---------- */
+.plan{
+  display:grid;
+  grid-template-columns:minmax(380px,1fr) minmax(0,1.15fr);
+  gap:0;
+  align-items:start;
+}
+.saisie{
+  padding:28px 28px 80px;
+  border-right:1px solid var(--trait);
+  min-height:calc(100vh - 56px);
+}
+.chapo{
+  font-family:"Source Serif 4",Georgia,serif;
+  font-size:15px;color:var(--encre-doux);
+  max-width:52ch;margin:0 0 28px;
+}
+.chapo strong{color:var(--encre);font-weight:600}
+
+fieldset{border:0;margin:0 0 30px;padding:0}
+legend{
+  display:flex;align-items:baseline;gap:12px;
+  width:100%;padding:0 0 8px;margin-bottom:16px;
+  border-bottom:1px solid var(--trait);
+}
+legend .num{
+  font-family:"IBM Plex Mono",monospace;font-size:12px;
+  color:var(--vert);letter-spacing:.08em;
+}
+legend .lib{
+  font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;
+}
+.champ{margin-bottom:18px}
+.champ label{
+  display:block;font-size:12.5px;font-weight:600;
+  margin-bottom:5px;letter-spacing:.01em;
+}
+.champ .aide{
+  display:block;font-size:12px;color:var(--encre-doux);
+  margin-bottom:6px;font-weight:400;line-height:1.45;
+}
+input[type=text],textarea{
+  width:100%;font-family:"Source Serif 4",Georgia,serif;font-size:14.5px;
+  color:var(--encre);background:var(--feuille);
+  border:1px solid var(--trait);border-radius:2px;
+  padding:9px 11px;line-height:1.5;resize:vertical;
+}
+input[type=text]:focus,textarea:focus{
+  outline:none;border-color:var(--vert);
+  box-shadow:0 0 0 3px var(--vert-clair);
+}
+textarea{min-height:88px;overflow:hidden}
+.pieces{list-style:none;margin:0;padding:0}
+.pieces li{display:flex;gap:9px;align-items:flex-start;margin-bottom:7px}
+.pieces input[type=checkbox]{margin-top:3px;accent-color:var(--vert);width:15px;height:15px}
+.pieces label{font-weight:400;font-size:14px;margin:0;
+  font-family:"Source Serif 4",Georgia,serif}
+
+/* ---------- Aperçu ---------- */
+.apercu{
+  padding:28px 28px 80px;
+  position:sticky;top:56px;
+  max-height:calc(100vh - 56px);
+  overflow-y:auto;
+}
+.apercu-tete{
+  display:flex;align-items:baseline;justify-content:space-between;
+  font-family:"IBM Plex Mono",monospace;font-size:11px;
+  text-transform:uppercase;letter-spacing:.08em;color:var(--encre-doux);
+  margin-bottom:12px;
+}
+.feuille{
+  background:var(--feuille);
+  border:1px solid var(--trait);
+  box-shadow:0 1px 0 rgba(20,33,43,.06),0 12px 28px -18px rgba(20,33,43,.4);
+  padding:46px 52px 56px;
+  font-family:"Source Serif 4",Georgia,serif;
+  font-size:14px;line-height:1.62;
+}
+.feuille .entete{
+  border-bottom:2px solid var(--encre);padding-bottom:14px;margin-bottom:22px;
+}
+.feuille .objet{
+  font-family:"Archivo",sans-serif;font-size:15px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.03em;line-height:1.35;margin:0 0 6px;
+}
+.feuille .sous-objet{
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;
+  color:var(--encre-doux);letter-spacing:.04em;
+}
+.feuille .adressage{margin-bottom:26px}
+.feuille .adressage .dest{white-space:pre-line}
+.feuille .adressage .datation{margin-top:12px;text-align:right;font-style:italic}
+.doc-sec{margin-top:24px}
+.doc-sec h2{
+  font-family:"Archivo",sans-serif;font-size:12px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.1em;
+  padding-bottom:5px;margin:0 0 12px;
+  border-bottom:1px solid var(--trait-fin);
+  display:flex;gap:10px;align-items:baseline;
+}
+.doc-sec h2 .num{font-family:"IBM Plex Mono",monospace;color:var(--vert);font-size:11px}
+.doc-champ{margin-bottom:13px}
+.doc-champ .cle{
+  font-family:"Archivo",sans-serif;font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.07em;color:var(--encre-doux);
+  margin-bottom:2px;
+}
+.doc-champ .val{white-space:pre-line}
+.doc-champ.ligne{display:flex;gap:14px;align-items:baseline;margin-bottom:8px}
+.doc-champ.ligne .cle{width:34%;flex:none;margin:0}
+.doc-champ.ligne .val{flex:1}
+.vide{color:#B0655A;font-style:italic}
+.doc-pieces{margin:0;padding-left:18px}
+.doc-pieces li{margin-bottom:3px}
+.signature{
+  margin-top:34px;padding-top:16px;border-top:1px solid var(--trait-fin);
+  display:flex;justify-content:space-between;gap:30px;
+}
+.signature div{flex:1}
+.signature .cle{
+  font-family:"Archivo",sans-serif;font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.07em;color:var(--encre-doux);
+}
+.signature .trait{
+  border-bottom:1px solid var(--encre);height:34px;margin-top:4px;
+}
+
+/* ---------- Adaptation écran étroit ---------- */
+.onglets{display:none}
+@media (max-width:900px){
+  .plan{grid-template-columns:1fr}
+  .saisie{border-right:0;min-height:0;padding:20px 18px 60px}
+  .apercu{position:static;max-height:none;padding:0 18px 60px}
+  .feuille{padding:30px 24px 36px}
+  .onglets{
+    display:flex;gap:0;position:sticky;top:56px;z-index:15;
+    background:var(--papier);border-bottom:1px solid var(--trait);
+  }
+  .onglets button{
+    flex:1;background:none;border:0;border-bottom:2px solid transparent;
+    color:var(--encre-doux);border-radius:0;padding:12px;
+    font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;
+  }
+  .onglets button[aria-selected=true]{color:var(--encre);border-bottom-color:var(--vert)}
+  body.vue-apercu .saisie{display:none}
+  body.vue-saisie .apercu{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- Impression / PDF ---------- */
+@media print{
+  @page{size:A4;margin:20mm 18mm}
+  body{background:#fff}
+  .bandeau,.saisie,.onglets,.apercu-tete{display:none!important}
+  .plan{display:block}
+  .apercu{position:static;max-height:none;overflow:visible;padding:0;display:block!important}
+  .feuille{border:0;box-shadow:none;padding:0;font-size:11pt}
+  .doc-sec{break-inside:avoid}
+  .vide{color:#666}
+}
+</style>
+
+<header class="bandeau">
+  <div>
+    <h1>Demande de rescrit fiscal</h1>
+    <div class="ref">LPF art. L. 80 B · réponse sous 3 mois</div>
+  </div>
+  <div class="actions">
+    <span class="jauge" id="jauge"></span>
+    <button class="btn-mot" id="btn-word">Exporter en Word</button>
+    <button class="btn-pdf" id="btn-pdf">Exporter en PDF</button>
+  </div>
+</header>
+
+<nav class="onglets" role="tablist">
+  <button role="tab" id="onglet-saisie" aria-selected="true">Saisie</button>
+  <button role="tab" id="onglet-apercu" aria-selected="false">Aperçu</button>
+</nav>
+
+<div class="plan">
+  <section class="saisie">
+    <p class="chapo">Renseignez les rubriques : le document se compose à droite au fil de la frappe.
+    <strong>L'export Word reste entièrement modifiable</strong> — mise en page, ajouts de paragraphes,
+    insertion de votre papier à en-tête.</p>
+    <form id="formulaire" autocomplete="off"></form>
+  </section>
+
+  <section class="apercu" id="zone-apercu">
+    <div class="apercu-tete">
+      <span>Aperçu du courrier</span>
+      <span id="etat-doc">A4 · portrait</span>
+    </div>
+    <article class="feuille" id="feuille"></article>
+  </section>
+</div>
+
+<script>
+/* ============ Modèle de données ============ */
+const SECTIONS = [
+  {
+    num: "", titre: "En-tête du courrier", cle: "entete",
+    champs: [
+      { id:"dest", type:"textarea", label:"Service destinataire",
+        aide:"Direction dont dépend le service auprès duquel le contribuable souscrit ses obligations déclaratives.",
+        valeur:"" , placeholder:"Direction régionale/départementale des Finances publiques de …\nService …\nAdresse", rows:3 },
+      { id:"lieu", type:"text", label:"Fait à", valeur:"", placeholder:"Ville" },
+      { id:"date", type:"text", label:"Le", valeur:"", placeholder:"jj/mm/aaaa" }
+    ]
+  },
+  {
+    num: "I", titre: "Identification du demandeur", cle:"identification",
+    champs: [
+      { id:"nom", type:"text", label:"Dénomination / Nom", placeholder:"Raison sociale ou Nom Prénom", valeur:"" },
+      { id:"siren", type:"text", label:"SIREN / N° fiscal", placeholder:"000 000 000", valeur:"" },
+      { id:"adresse", type:"textarea", label:"Adresse", placeholder:"Adresse du siège ou du domicile fiscal", valeur:"", rows:2 },
+      { id:"contact", type:"text", label:"Contact", placeholder:"Nom, téléphone, e-mail", valeur:"" }
+    ]
+  },
+  {
+    num: "II", titre: "Présentation de la situation de fait", cle:"faits",
+    champs: [
+      { id:"nature", type:"textarea", label:"Nature de l'opération",
+        aide:"Transmission intrafamiliale, lien familial, structure juridique du cabinet, valeur retenue, méthode d'évaluation.",
+        valeur:"", rows:5 },
+      { id:"valorisation", type:"textarea", label:"Méthode de valorisation",
+        aide:"Méthodes utilisées, décotes appliquées et leur justification, méthodes écartées et motifs.",
+        valeur:"", rows:5 },
+      { id:"objectifs", type:"textarea", label:"Objectifs poursuivis",
+        aide:"Objectifs familiaux, professionnels et patrimoniaux de la transmission.",
+        valeur:"", rows:4 }
+    ]
+  },
+  {
+    num:"III", titre:"Fondement juridique", cle:"droit",
+    champs: [
+      { id:"textes", type:"textarea", label:"Textes applicables",
+        valeur:"CGI art. 787 B (pacte Dutreil, si applicable), CGI art. 779, LPF art. L. 64, LPF art. L. 80 B.", rows:2 },
+      { id:"doctrine", type:"textarea", label:"Doctrine administrative",
+        valeur:"BOI-ENR-DMTG-10-20-20, BOFiP-CF-IOR-30-10, BOI-SJ-RES-10-20-10.", rows:2 },
+      { id:"jurisprudence", type:"textarea", label:"Jurisprudence",
+        aide:"Facultatif — préciser les arrêts invoqués.", valeur:"", rows:3 }
+    ]
+  },
+  {
+    num:"IV", titre:"Question posée", cle:"question",
+    champs: [
+      { id:"question", type:"textarea", label:"Question principale",
+        aide:"Ex. : « La valeur retenue pour la transmission du cabinet est-elle conforme aux dispositions applicables et ne constitue-t-elle pas un abus de droit au sens de l'article L. 64 du LPF ? »",
+        valeur:"", rows:4 }
+    ]
+  },
+  {
+    num:"V", titre:"Analyse en fait et en droit", cle:"analyse",
+    champs: [
+      { id:"argumentation", type:"textarea", label:"Argumentation",
+        aide:"Démonstration de conformité de l'opération : justification économique, cohérence patrimoniale, réalité de l'intention libérale.",
+        valeur:"", rows:9 }
+    ]
+  }
+];
+
+const PIECES = [
+  "Rapport d'évaluation du cabinet",
+  "Tableaux de calcul des méthodes retenues",
+  "Statuts / actes constitutifs",
+  "Projet d'acte de donation",
+  "Simulations fiscales et successorales",
+  "Justificatifs des décotes appliquées"
+];
+
+const MENTION_DELAI = "Réponse dans un délai de trois mois à compter de la réception d'un dossier complet. En cas de désaccord, un second examen collégial peut être sollicité dans un délai de deux mois (LPF art. L. 80 CB — BOI-RES-20180607).";
+
+const donnees = {};
+SECTIONS.forEach(s => s.champs.forEach(c => donnees[c.id] = c.valeur || ""));
+const piecesCochees = new Set(PIECES);
+let piecesLibres = "";
+
+/* ============ Construction du formulaire ============ */
+const form = document.getElementById("formulaire");
+
+SECTIONS.forEach(sec => {
+  const fs = document.createElement("fieldset");
+  fs.innerHTML = `<legend><span class="num">${sec.num || "—"}</span><span class="lib">${sec.titre}</span></legend>`;
+  sec.champs.forEach(c => {
+    const div = document.createElement("div");
+    div.className = "champ";
+    const aide = c.aide ? `<span class="aide">${c.aide}</span>` : "";
+    const val = c.valeur || "";
+    div.innerHTML = c.type === "textarea"
+      ? `<label for="f-${c.id}">${c.label}</label>${aide}
+         <textarea id="f-${c.id}" rows="${c.rows||3}" placeholder="${c.placeholder||""}">${val}</textarea>`
+      : `<label for="f-${c.id}">${c.label}</label>${aide}
+         <input type="text" id="f-${c.id}" value="${val.replace(/"/g,"&quot;")}" placeholder="${c.placeholder||""}">`;
+    fs.appendChild(div);
+  });
+  form.appendChild(fs);
+});
+
+/* Section VI — pièces */
+const fsPieces = document.createElement("fieldset");
+fsPieces.innerHTML = `<legend><span class="num">VI</span><span class="lib">Pièces annexées</span></legend>`;
+const ul = document.createElement("ul");
+ul.className = "pieces";
+PIECES.forEach((p, i) => {
+  const li = document.createElement("li");
+  li.innerHTML = `<input type="checkbox" id="p-${i}" checked><label for="p-${i}">${p}</label>`;
+  ul.appendChild(li);
+});
+fsPieces.appendChild(ul);
+const divLibre = document.createElement("div");
+divLibre.className = "champ";
+divLibre.style.marginTop = "14px";
+divLibre.innerHTML = `<label for="f-piecesLibres">Autres pièces</label>
+  <span class="aide">Une pièce par ligne.</span>
+  <textarea id="f-piecesLibres" rows="3" placeholder="Attestation …&#10;Convention …"></textarea>`;
+fsPieces.appendChild(divLibre);
+form.appendChild(fsPieces);
+
+/* ============ Écoute ============ */
+form.addEventListener("input", e => {
+  const el = e.target;
+  if (el.id.startsWith("f-")) {
+    const id = el.id.slice(2);
+    if (id === "piecesLibres") piecesLibres = el.value;
+    else donnees[id] = el.value;
+    if (el.tagName === "TEXTAREA") ajusterHauteur(el);
+  } else if (el.id.startsWith("p-")) {
+    const p = PIECES[+el.id.slice(2)];
+    el.checked ? piecesCochees.add(p) : piecesCochees.delete(p);
+  }
+  rendre();
+});
+
+function ajusterHauteur(ta){
+  ta.style.height = "auto";
+  ta.style.height = Math.max(ta.scrollHeight, 60) + "px";
+}
+form.querySelectorAll("textarea").forEach(ajusterHauteur);
+
+/* ============ Rendu de l'aperçu ============ */
+const ech = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const v = (id, defaut) => {
+  const t = (donnees[id]||"").trim();
+  return t ? ech(t) : `<span class="vide">${defaut}</span>`;
+};
+
+function listePieces(){
+  const libres = piecesLibres.split("\n").map(s=>s.trim()).filter(Boolean);
+  return [...piecesCochees, ...libres];
+}
+
+function rendre(){
+  const pieces = listePieces();
+  const html = `
+  <div class="entete">
+    <p class="objet">Demande de rescrit fiscal</p>
+    <p class="sous-objet">Article L. 80 B du livre des procédures fiscales — garantie contre les changements de doctrine</p>
+  </div>
+
+  <div class="adressage">
+    <div class="dest">${v("dest","[Service destinataire]")}</div>
+    <div class="datation">${v("lieu","[Ville]")}, le ${v("date","[date]")}</div>
+  </div>
+
+  ${SECTIONS.filter(s=>s.num).map(sec => `
+    <div class="doc-sec">
+      <h2><span class="num">${sec.num}</span>${sec.titre}</h2>
+      ${sec.champs.map(c => sec.cle === "identification"
+        ? `<div class="doc-champ ligne"><div class="cle">${c.label}</div><div class="val">${v(c.id,"[à compléter]")}</div></div>`
+        : `<div class="doc-champ"><div class="cle">${c.label}</div><div class="val">${v(c.id,"[à compléter]")}</div></div>`
+      ).join("")}
+    </div>`).join("")}
+
+  <div class="doc-sec">
+    <h2><span class="num">VI</span>Pièces annexées et modalités</h2>
+    <div class="doc-champ">
+      <div class="cle">Documents joints</div>
+      ${pieces.length
+        ? `<ul class="doc-pieces">${pieces.map(p=>`<li>${ech(p)}</li>`).join("")}</ul>`
+        : `<div class="val"><span class="vide">[aucune pièce sélectionnée]</span></div>`}
+    </div>
+    <div class="doc-champ"><div class="cle">Délai et voies de recours</div>
+      <div class="val">${MENTION_DELAI}</div></div>
+  </div>
+
+  <div class="signature">
+    <div><div class="cle">Certifié complet, exact et sincère — date</div><div class="trait"></div></div>
+    <div><div class="cle">Signature et qualité</div><div class="trait"></div></div>
+  </div>`;
+
+  document.getElementById("feuille").innerHTML = html;
+
+  const total = Object.keys(donnees).length;
+  const remplis = Object.values(donnees).filter(t => t.trim()).length;
+  document.getElementById("jauge").textContent = `${remplis} / ${total} rubriques`;
+}
+rendre();
+
+/* ============ Export Word ============ */
+function htmlPourWord(){
+  const corps = document.getElementById("feuille").innerHTML
+    .replace(/class="vide"/g, 'style="color:#777"');
+  return `<html xmlns:o="urn:schemas-microsoft-com:office:office"
+  xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="utf-8"><title>Demande de rescrit fiscal</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom>
+</w:WordDocument></xml><![endif]-->
+<style>
+@page{size:21cm 29.7cm;margin:2.5cm 2cm}
+body{font-family:"Times New Roman",serif;font-size:11pt;line-height:1.45;color:#000}
+.entete{border-bottom:1.5pt solid #000;padding-bottom:8pt;margin-bottom:16pt}
+.objet{font-family:Arial,sans-serif;font-size:13pt;font-weight:bold;
+  text-transform:uppercase;margin:0 0 4pt}
+.sous-objet{font-size:9pt;color:#444;margin:0}
+.adressage{margin-bottom:18pt}
+.datation{margin-top:10pt;text-align:right;font-style:italic}
+.doc-sec{margin-top:16pt}
+.doc-sec h2{font-family:Arial,sans-serif;font-size:10.5pt;font-weight:bold;
+  text-transform:uppercase;border-bottom:.75pt solid #999;padding-bottom:3pt;margin:0 0 9pt}
+.doc-sec h2 .num{margin-right:8pt}
+.doc-champ{margin-bottom:9pt}
+.cle{font-family:Arial,sans-serif;font-size:8.5pt;font-weight:bold;
+  text-transform:uppercase;color:#444;margin-bottom:1pt}
+.val{margin:0}
+.doc-pieces{margin:2pt 0 0 0;padding-left:16pt}
+.signature{margin-top:26pt;padding-top:10pt;border-top:.75pt solid #999}
+.trait{border-bottom:.75pt solid #000;width:7cm;height:26pt}
+</style></head><body>${corps}</body></html>`;
+}
+
+document.getElementById("btn-word").addEventListener("click", () => {
+  const blob = new Blob(["\ufeff" + htmlPourWord()], {type:"application/msword"});
+  const a = document.createElement("a");
+  const nom = (donnees.nom||"rescrit").trim().replace(/[^\p{L}\p{N}]+/gu,"_").slice(0,40) || "rescrit";
+  a.href = URL.createObjectURL(blob);
+  a.download = `Rescrit_${nom}.doc`;
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();}, 1000);
+});
+
+document.getElementById("btn-pdf").addEventListener("click", () => window.print());
+
+/* ============ Onglets (écran étroit) ============ */
+const oSaisie = document.getElementById("onglet-saisie");
+const oApercu = document.getElementById("onglet-apercu");
+function basculer(vue){
+  document.body.className = "vue-" + vue;
+  oSaisie.setAttribute("aria-selected", vue === "saisie");
+  oApercu.setAttribute("aria-selected", vue === "apercu");
+  window.scrollTo({top:0});
+}
+oSaisie.addEventListener("click", ()=>basculer("saisie"));
+oApercu.addEventListener("click", ()=>basculer("apercu"));
+if (window.matchMedia("(max-width:900px)").matches) basculer("saisie");
+</script>
